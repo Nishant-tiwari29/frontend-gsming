@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-cyber-blue;
+  }
+  
+  body {
+    @apply bg-cyber-darker text-white font-sans;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, #050714 0%, #0a0e27 50%, #1a1f3a 100%);
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-cyber-blue/20 backdrop-blur-lg border border-neon-blue/30 rounded-xl;
+    box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.1);
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:border-neon-blue/60 hover:shadow-neon;
+  }
+
+  .neon-text {
+    @apply text-neon-blue;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4);
+  }
+
+  .neon-button {
+    @apply bg-gradient-to-r from-neon-blue to-neon-cyan text-cyber-darker font-bold py-2 px-6 rounded-lg;
+    @apply transition-all duration-300 hover:shadow-neon hover:scale-105;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+  }
+
+  .neon-button-secondary {
+    @apply border-2 border-neon-blue text-neon-blue font-bold py-2 px-6 rounded-lg;
+    @apply transition-all duration-300 hover:bg-neon-blue/10 hover:shadow-neon-sm;
+  }
+
+  .stat-badge {
+    @apply bg-cyber-light/50 border border-neon-blue/30 rounded-lg px-3 py-1 text-sm;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .animate-pulse-neon {
+    animation: pulse-neon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-blue via-neon-cyan to-neon-purple;
+  }
+}
+
